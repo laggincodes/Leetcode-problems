@@ -1,13 +1,14 @@
 class Solution {
 public:
     int maximumProduct(vector<int>& nums) {
-        sort(nums.begin(), nums.end());
-        int n = nums.size();
-        int a=nums[n-1] * nums[n-2] * nums[n-3];
-        int b=nums[0] * nums[1] * nums[n-1];
-        return max(a,b);
-        
-        
-        
+        if(nums.size()==3){
+            int a = nums[0]*nums[1]*nums[2];
+            return a;
+        }
+        else{
+            sort(nums.begin(),nums.end());
+            int p = nums.size();
+            return max(nums[0]*nums[1]*nums[p-1],nums[p-1]*nums[p-2]*nums[p-3]);
+        }
     }
 };
